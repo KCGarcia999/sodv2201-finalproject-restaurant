@@ -4,9 +4,15 @@ function OrderMenu({ onSelected }){
     const [filter, setFilter] = useState("");
     const [altFilter, setAltFilter] = useState("");
     const [products, setProducts] = useState([
-        {id: 1, name: "Test", category: "Starter", restrictions: "N/A", price: 0, isAvailable: true},
-        {id: 2, name: "Test2", category: "Starter", restrictions: "N/A", price: 0, isAvailable: false},
+        {id: 1, name: "Test", category: "Starter", restrictions: "N/A", price: 4.99, isAvailable: false},
+        {id: 2, name: "Test2", category: "Starter", restrictions: "Nut-Free", price: 3.99, isAvailable: true},
         {id: 3, name: "Broccoli Tempura (6 pc)", category: "Starter", restrictions: "Vegan", price: 4.99, isAvailable: true},
+        {id: 4, name: "Test4", category: "Main", restrictions: "N/A", price: 14.99, isAvailable: false},
+        {id: 5, name: "Test5", category: "Main", restrictions: "Vegan", price: 16.75, isAvailable: true},
+        {id: 6, name: "Test6", category: "Main", restrictions: "N/A", price: 15.99, isAvailable: true},
+        {id: 7, name: "Test7", category: "Dessert", restrictions: "Vegan", price: 10.99, isAvailable: true},
+        {id: 8, name: "Test8", category: "Dessert", restrictions: "Nut-Free", price: 6.99, isAvailable: true},
+        {id: 9, name: "Test9", category: "Dessert", restrictions: "N/A", price: 7.99, isAvailable: false},
     ]);
 
     function handleAltFilter(value){
@@ -42,7 +48,7 @@ function OrderMenu({ onSelected }){
                 }}>
                     <option value="">None (All)</option>
                     <option value="vegan">Vegan</option>
-                    <option value="nut">Nut Allergy</option>
+                    <option value="nut">Nut-Free</option>
                 </select>
                 </> 
                 : 
@@ -55,7 +61,6 @@ function OrderMenu({ onSelected }){
                 <option value="">None (All)</option>
                 <option value="starter">Starter</option>
                 <option value="main">Main</option>
-                <option value="side">Side</option>
                 <option value="dessert">Dessert</option>
                 </select>
                 </>

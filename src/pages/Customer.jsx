@@ -62,6 +62,7 @@ function Customer(){
                     <p>Subtotal: ${subtotal.toFixed(2)}</p>
                     <p>Tax (5% GST): ${tax.toFixed(2)}</p>
                     <p>Total: ${total.toFixed(2)}</p>
+                    <button>Complete Order</button>
                 </>
                 :
                 <p>Add something to your order...</p>}

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function OrderMenu(){
+function OrderMenu({ onSelected }){
     const [filter, setFilter] = useState("");
     const [altFilter, setAltFilter] = useState("");
     const [products, setProducts] = useState([
@@ -82,7 +82,7 @@ function OrderMenu(){
                                 <td>{product.category}</td>
                                 <td>{product.restrictions}</td>
                                 <td>${product.price}</td>
-                                {product.isAvailable ? <td><button>Add to Order</button></td> : <td><p>Not Available</p></td>}
+                                {product.isAvailable ? <td><button onClick={() => onSelected(product)}>Add to Order</button></td> : <td><p>Not Available</p></td>}
                             </tr>
                         ))}
                     </tbody>

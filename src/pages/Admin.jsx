@@ -6,6 +6,8 @@ function Admin(){
         <h1>Admin View</h1>
 
         <Link to="/">Log Out</Link>
+
+        
         </>
     )
 }

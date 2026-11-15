@@ -28,10 +28,6 @@ function Reservation(){
 
     return(
     <>
-        <div className="reservation">
-            <h2>Reservation</h2>
-        </div>
-
         <div>
             <label htmlFor="date">Enter a date: </label>
             <input type="datetime-local" id="date" value={date} onChange={(e) => {

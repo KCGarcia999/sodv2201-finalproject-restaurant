@@ -4,21 +4,24 @@ import { BrowserRouter, Routes, Route, Link, Outlet } from "react-router-dom"
 import Home from './pages/Home'
 import Admin from './pages/Admin'
 import Customer from './pages/Customer'
-// import { ProductProvider } from './context/Products'
+import OrdersProvider from './context/Orders'
+import ReservationsProvider from './context/Reservations'
 
 function App() {
 
   return (
     <>
-    {/* <ProductProvider> */}
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />\
-          <Route path="/admin" element={<Admin />} />
-          <Route path="/order" element={<Customer />} />
-        </Routes>
-      </BrowserRouter>
-    {/* </ProductProvider> */}
+    <OrdersProvider>
+      <ReservationsProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Home />} />\
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/order" element={<Customer />} />
+          </Routes>
+        </BrowserRouter>
+      </ReservationsProvider>
+    </OrdersProvider>
     </>
   )
 }

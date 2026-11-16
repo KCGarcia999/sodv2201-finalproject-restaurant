@@ -4,15 +4,15 @@ function OrderMenu({ onSelected }){
     const [filter, setFilter] = useState("");
     const [altFilter, setAltFilter] = useState("");
     const [products, setProducts] = useState([
-        {id: 1, name: "Test", category: "Starter", restrictions: "N/A", price: 4.99, isAvailable: false},
-        {id: 2, name: "Test2", category: "Starter", restrictions: "Nut-Free", price: 3.99, isAvailable: true},
+        {id: 1, name: "Sausage Balls (6 pc)", category: "Starter", restrictions: "N/A", price: 4.99, isAvailable: false},
+        {id: 2, name: "Olive Cheese Bread (6 pc)", category: "Starter", restrictions: "Nut-Free", price: 4.99, isAvailable: true},
         {id: 3, name: "Broccoli Tempura (6 pc)", category: "Starter", restrictions: "Vegan", price: 4.99, isAvailable: true},
-        {id: 4, name: "Test4", category: "Main", restrictions: "N/A", price: 14.99, isAvailable: false},
-        {id: 5, name: "Test5", category: "Main", restrictions: "Vegan", price: 16.75, isAvailable: true},
-        {id: 6, name: "Test6", category: "Main", restrictions: "N/A", price: 15.99, isAvailable: true},
-        {id: 7, name: "Test7", category: "Dessert", restrictions: "Vegan", price: 10.99, isAvailable: true},
-        {id: 8, name: "Test8", category: "Dessert", restrictions: "Nut-Free", price: 6.99, isAvailable: true},
-        {id: 9, name: "Test9", category: "Dessert", restrictions: "N/A", price: 7.99, isAvailable: false},
+        {id: 4, name: "Beef Burger w/ Fries", category: "Main", restrictions: "N/A", price: 14.99, isAvailable: false},
+        {id: 5, name: "Vegan Shepherd's Pie", category: "Main", restrictions: "Vegan", price: 15.99, isAvailable: true},
+        {id: 6, name: "Fish & Chips (3 pc Cod)", category: "Main", restrictions: "N/A", price: 16.75, isAvailable: true},
+        {id: 7, name: "Peach Cobbler", category: "Dessert", restrictions: "Nut-Free", price: 10.99, isAvailable: true},
+        {id: 8, name: "Lemon Sorbet", category: "Dessert", restrictions: "Vegan", price: 6.99, isAvailable: true},
+        {id: 9, name: "Apple Crumble Sundae", category: "Dessert", restrictions: "N/A", price: 7.99, isAvailable: false},
     ]);
 
     function handleAltFilter(value){

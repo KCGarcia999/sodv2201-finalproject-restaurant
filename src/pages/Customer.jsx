@@ -33,7 +33,7 @@ function Customer(){
             tax: tax, 
             total: total, 
             pickupordelivery: pickupordelivery,
-            status: "Preparing"
+            status: "preparing",
         });
         setCurrentOrder([]);
         setPickupOrDelivery("Pickup");

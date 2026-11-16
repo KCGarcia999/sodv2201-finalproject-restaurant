@@ -3,8 +3,8 @@ import OrdersProvider, { useOrders } from '../context/Orders'
 import ReservationsProvider, { useReservations } from '../context/Reservations';
 
 const Admin = () => {
-    const { orders, updateStatus } = useOrders(OrdersProvider);
-    const { reservations } = useReservations(ReservationsProvider);
+    const { orders, prepareOrder, deliverOrder, removeOrder } = useOrders(OrdersProvider);
+    const { reservations, approveReservation, rejectReservation, removeReservation } = useReservations(ReservationsProvider);
 
     return(
         <>
@@ -28,8 +28,10 @@ const Admin = () => {
                             ))}
                         </ul>
                         <br/>
-                        Order Status: {order.status="preparing" ? "Preparing..." : order.status="ready" ? "Ready" : "Delivered"}
-                        {order.status="preparing" ? <button>Prepare Order</button> : order.status="ready" ? <button>Deliver Order</button> : <button>Remove Order</button>}
+                        {order.status == "preparing" ? <p>Preparing...</p> : order.status == "ready" ? <p>Ready</p> : <p>Delivered</p>}
+                        {order.status == "preparing" ? <button onClick={e => prepareOrder(e, order.id - 1)}>Prepare Order</button> : <></>}
+                        {order.status == "ready" ? <button onClick={e => deliverOrder(e, order.id - 1)}>Deliver Order</button> : <></>}
+                        {order.status == "delivered" ? <button onClick={e => removeOrder(e, order.id - 1)}>Remove Order</button> : <></>}
                     </li>
                 ))}
             </ul>
@@ -51,12 +53,22 @@ const Admin = () => {
                             <li>
                                 Occasion: {reservation.occasion}
                             </li>
+                            {reservation.status == "pending" ? <p>Pending...</p> : reservation.status == "approved" ? <p>Approved!</p> : <p>Rejected.</p>}
+                            {reservation.status == "pending" ? <button onClick={e => approveReservation(e, reservation.id - 1)}>Approve Reservation</button> : <></>}
+                            <br />
+                            {reservation.status == "pending" ? <button onClick={e => rejectReservation(e, reservation.id - 1)}>Reject Reservation</button> : <></>}
+                            {reservation.status != "pending" ? <button onClick={e => removeReservation(e, reservation.id - 1)}>Remove Reservation</button> : <></>}
                         </ul>
                     </li>
                 ))}
             </ul>
             :
             <p>There are currently no reservations at this time.</p>}
+        </div>
+
+        <div>
+            <h2>Dashboard</h2>
+            <p>The dashboard has currently not been implemented at this time.</p>
         </div>
         </>
     )

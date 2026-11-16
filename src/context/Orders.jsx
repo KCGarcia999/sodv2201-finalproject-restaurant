@@ -13,8 +13,30 @@ function OrdersProvider({ children }) {
         setOrders((prevState) => [...prevState, newOrder]);
     }
 
+    const prepareOrder = (e, i) => {
+        e.preventDefault();
+        const thisOrder = orders.slice();
+        thisOrder[i].status = "ready"
+        setOrders(thisOrder);
+    }
+
+    const deliverOrder = (e, i) => {
+        e.preventDefault();
+        const thisOrder = orders.slice();
+        thisOrder[i].status = "delivered"
+        setOrders(thisOrder);
+        console.log(thisOrder);
+    }
+
+    const removeOrder = (e, i) => {
+        e.preventDefault();
+        const thisOrder = orders.slice();
+        thisOrder.splice(i, 1);
+        setOrders(thisOrder);
+    }
+
     return(
-        <OrdersContext.Provider value={{orders, addOrder, setOrders}}>
+        <OrdersContext.Provider value={{orders, addOrder, setOrders, prepareOrder, deliverOrder, removeOrder}}>
             {children}
         </OrdersContext.Provider>
     );

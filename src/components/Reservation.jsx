@@ -14,6 +14,7 @@ function Reservation(){
             reservationKeyId: inclusiveGetRandomInt(0, 32767),
             date: date,
             occasion: occasion,
+            people: people,
             status: "pending",
         });
         setPeople(0);

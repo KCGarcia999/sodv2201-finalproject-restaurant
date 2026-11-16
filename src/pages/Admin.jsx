@@ -27,7 +27,6 @@ const Admin = () => {
                             </li>
                             ))}
                         </ul>
-                        <br/>
                         {order.status == "preparing" ? <p>Preparing...</p> : order.status == "ready" ? <p>Ready</p> : <p>Delivered</p>}
                         {order.status == "preparing" ? <button onClick={e => prepareOrder(e, order.id - 1)}>Prepare Order</button> : <></>}
                         {order.status == "ready" ? <button onClick={e => deliverOrder(e, order.id - 1)}>Deliver Order</button> : <></>}
@@ -52,6 +51,9 @@ const Admin = () => {
                             </li>
                             <li>
                                 Occasion: {reservation.occasion}
+                            </li>
+                            <li>
+                                People: {reservation.people}
                             </li>
                             {reservation.status == "pending" ? <p>Pending...</p> : reservation.status == "approved" ? <p>Approved!</p> : <p>Rejected.</p>}
                             {reservation.status == "pending" ? <button onClick={e => approveReservation(e, reservation.id - 1)}>Approve Reservation</button> : <></>}
